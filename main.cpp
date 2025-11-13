@@ -1,12 +1,11 @@
 #include "Library.h"
 #include <iostream>
-#include <limits> // For std::numeric_limits
+#include <limits>
 #include <string>
 #include <sstream>
 
-/**
- * @brief Clears the console screen (cross-platform-ish).
- */
+using namespace std;
+
 void clearConsole() {
 #ifdef _WIN32
     system("cls");
@@ -15,50 +14,44 @@ void clearConsole() {
 #endif
 }
 
-/**
- * @brief Displays the main menu options to the user.
- */
 void displayMenu() {
-    std::cout << "\n==========================================" << std::endl;
-    std::cout << "   LIBRARY MANAGEMENT SYSTEM" << std::endl;
-    std::cout << "==========================================" << std::endl;
-    std::cout << "1.  Add New Book" << std::endl;
-    std::cout << "2.  Delete Book" << std::endl;
-    std::cout << "3.  Update Book Details" << std::endl;
-    std::cout << "4.  Borrow Book" << std::endl;
-    std::cout << "5.  Return Book" << std::endl;
-    std::cout << "--- Search & Display ---" << std::endl;
-    std::cout << "6.  Search by Book ID" << std::endl;
-    std::cout << "7.  Search by Title" << std::endl;
-    std::cout << "8.  Search by Author" << std::endl;
-    std::cout << "9.  Display All Books" << std::endl;
-    std::cout << "10. Display Available Books" << std::endl;
-    std::cout << "11. Display Borrowed Books" << std::endl;
-    std::cout << "12. Display Borrowing History" << std::endl;
-    std::cout << "---" << std::endl;
-    std::cout << "0.  Save and Exit" << std::endl;
-    std::cout << "==========================================" << std::endl;
-    std::cout << "Enter your choice: ";
+    cout << "\n==========================================" << endl;
+    cout << "   LIBRARY MANAGEMENT SYSTEM" << endl;
+    cout << "==========================================" << endl;
+    cout << "1.  Add New Book" << endl;
+    cout << "2.  Delete Book" << endl;
+    cout << "3.  Update Book Details" << endl;
+    cout << "4.  Borrow Book" << endl;
+    cout << "5.  Return Book" << endl;
+    cout << "--- Search & Display ---" << endl;
+    cout << "6.  Search by Book ID" << endl;
+    cout << "7.  Search by Title" << endl;
+    cout << "8.  Search by Author" << endl;
+    cout << "9.  Display All Books" << endl;
+    cout << "10. Display Available Books" << endl;
+    cout << "11. Display Borrowed Books" << endl;
+    cout << "12. Display Borrowing History" << endl;
+    cout << "---" << endl;
+    cout << "0.  Save and Exit" << endl;
+    cout << "==========================================" << endl;
+    cout << "Enter your choice: ";
 }
 
 /**
  * @brief Pauses execution and waits for the user to press Enter.
  */
 void pause() {
-    std::cout << "\nPress Enter to continue..." << std::endl;
-    std::cin.get(); // Waits for user to press Enter
+    cout << "\nPress Enter to continue..." << endl;
+    cin.get();
 }
 
-/**
- * @brief Safely gets the user's menu choice.
- */
 int getMenuChoice() {
     int choice = -1;
-    std::string input;
+    string input;
     
     while (true) {
-        std::getline(std::cin, input);
-        std::stringstream ss(input);
+        getline(cin, input);
+        stringstream ss(input);
         
         // Check if input is a valid integer and nothing else
         if (ss >> choice && ss.eof()) {
@@ -66,12 +59,11 @@ int getMenuChoice() {
                 return choice; // Valid choice
             }
         }
-        std::cout << "Invalid choice. Please enter a number between 0 and 12: ";
+        cout << "Invalid choice. Please enter a number between 0 and 12: ";
     }
 }
 
 int main() {
-    // Initialize the library, specifying the data files
     Library myLibrary("books.dat", "history.log");
     int choice;
 
@@ -79,11 +71,6 @@ int main() {
         clearConsole();
         displayMenu();
         choice = getMenuChoice();
-
-        // Handle the newline character left by getMenuChoice's getline
-        // (No, getMenuChoice uses getline, so the buffer is clear.
-        // And all helper functions in Library also use getline.
-        // This makes input handling robust.)
 
         switch (choice) {
             case 1:  myLibrary.addBook();                break;
@@ -99,11 +86,9 @@ int main() {
             case 11: myLibrary.displayBorrowedBooks();   break;
             case 12: myLibrary.displayBorrowingHistory();break;
             case 0:  
-                // Destructor will be called automatically, saving data
                 return 0;
             default:
-                // This case should not be reachable due to getMenuChoice
-                std::cout << "Invalid choice. Please try again." << std::endl;
+                cout << "Invalid choice. Please try again." << endl;
                 break;
         }
 
@@ -112,5 +97,5 @@ int main() {
         }
     }
 
-    return 0; // Should not be reached
+    return 0;
 }
